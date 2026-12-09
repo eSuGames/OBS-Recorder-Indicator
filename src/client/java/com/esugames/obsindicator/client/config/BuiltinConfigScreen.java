@@ -339,9 +339,12 @@ public final class BuiltinConfigScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-		super.extractRenderState(graphics, mouseX, mouseY, delta);
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
 
+		// Since 26.4 the mouse position is carried by the render state extractor itself.
+		int mouseX = graphics.mouseX();
+		int mouseY = graphics.mouseY();
 		if (dragging) {
 			dragTo(mouseX, mouseY);
 		}

@@ -45,10 +45,14 @@ public final class ConfigScreenOpener {
 		try {
 			Class<?> routeClass = Class.forName(
 				"org.polyfrost.oneconfig.internal.ui.navigation.graph.ModConfigRoute");
-			var ctor = routeClass.getConstructor(String.class, String.class);
+			// OneConfig 1.11 (Minecraft 26.4) builds the route from three arguments
+			// (id, category, submenu); older versions take two. The submenu is nullable.
+			java.lang.reflect.Constructor<?> ctor = routeConstructor(routeClass);
 			for (String category : new String[]{"Utility", "UTILITY", "utility", "Other", "OTHER", "QOL"}) {
 				try {
-					Object route = ctor.newInstance(MOD_CONFIG_ID, category);
+					Object route = ctor.getParameterCount() == 3
+						? ctor.newInstance(MOD_CONFIG_ID, category, null)
+						: ctor.newInstance(MOD_CONFIG_ID, category);
 					if (openOneConfig(route)) {
 						return true;
 					}
@@ -59,6 +63,15 @@ public final class ConfigScreenOpener {
 		} catch (Throwable t) {
 			LOGGER.debug("ModConfigRoute open failed: {}", t.toString());
 			return openOneConfig(null);
+		}
+	}
+
+	private static java.lang.reflect.Constructor<?> routeConstructor(Class<?> routeClass)
+		throws NoSuchMethodException {
+		try {
+			return routeClass.getConstructor(String.class, String.class, String.class);
+		} catch (NoSuchMethodException older) {
+			return routeClass.getConstructor(String.class, String.class);
 		}
 	}
 

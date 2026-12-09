@@ -7,7 +7,6 @@ import com.esugames.obsindicator.config.ConfigManager;
 import com.esugames.obsindicator.config.ModConfig;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
@@ -43,7 +42,7 @@ public final class RecordingHudOverlay {
 		);
 	}
 
-	private static void render(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+	private static void render(GuiGraphicsExtractor graphics) {
 		// OneConfig owns rendering when its HUD is registered.
 		if (OneConfigSupport.isHudRegistered()) {
 			return;
